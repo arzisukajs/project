@@ -14,4 +14,8 @@ public class Buku {
     public int getStok() {
         return stok;
     }
-}
+
+    public void kurangiStok() {
+        this.stok--;
+        }
+    }
