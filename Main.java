@@ -1,16 +1,22 @@
-import java.util.ArrayList;
-import java.util.List;
-
-public class Main {
+public class Main_FIXED {
     public static void main(String[] args) {
-        
-        List<Buku> daftarBuku = new ArrayList<>();
-        daftarBuku.add(new Buku("Pemrograman 2", 4));
-        daftarBuku.add(new Buku("Matematika", 2));
-        daftarBuku.add(new Buku("Dongeng", 3));
-        
+        Buku buku = new Buku("Algoritma Pemrograman", 1); // stok cuma 1
+        Anggota andi = new Anggota("Andi");
+        Anggota budi = new Anggota("Budi");
 
-        // Simpan daftar buku ke file
-        BukuFileIO.simpanKeFile(daftarBuku, "daftar_buku.txt");
+        Peminjaman transaksi = new Peminjaman();
+
+        System.out.println("Stok awal '" + buku.getJudul() + "': " + buku.getStok());
+        System.out.println();
+
+        transaksi.pinjamBuku(andi, buku); // Berhasil, stok menjadi 0
+        transaksi.pinjamBuku(budi, buku); // BUG TERLIHAT DI SINI: seharusnya gagal karena stok habis, tetapi jumlah pinjaman Budi tetap bertambah akibat bug di class Peminjaman.
+
+        System.out.println();
+        System.out.println("=== Hasil Akhir ===");
+        System.out.println("Stok akhir: " + buku.getStok());
+        System.out.println("Jumlah pinjam Andi: " + andi.getJumlahPinjam());
+        System.out.println("Jumlah pinjam Budi: " + budi.getJumlahPinjam()
+                + "  <-- Seharusnya 0, tetapi menjadi 1 karena bug pada method pinjamBuku().");
     }
 }
